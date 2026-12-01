@@ -36,13 +36,13 @@
   /* ── TABS ────────────────────────────────── */
   .tabs-nav {
     background: var(--navy);
-    display: flex; padding: 0 36px;
+    display: flex; justify-content: center; padding: 0 36px;
     border-bottom: 3px solid var(--laranja);
   }
   .tabs-nav button {
     background: none; border: none; cursor: pointer;
     color: rgba(255,255,255,.55); font-size: 13px; font-weight: 700;
-    padding: 11px 20px; letter-spacing: .2px;
+    padding: 11px 28px; letter-spacing: .2px;
     border-bottom: 3px solid transparent; margin-bottom: -3px;
     transition: color .18s, border-color .18s;
   }
@@ -222,12 +222,12 @@
     <div class="linha">
       <div class="grupo"><label>Cidade</label>
         <div class="ac-wrap">
-          <input type="text" id="busca-mun" placeholder="Digite o nome da cidade…" autocomplete="off">
+          <input type="text" id="busca-mun" placeholder="Clique para ver os municípios…" autocomplete="off">
           <div class="ac-lista" id="ac-mun"></div>
         </div>
       </div>
       <div class="grupo"><label>Preço (R$/ton)</label>
-        <input type="number" id="preco-mun" value="2800" min="0" step="50">
+        <input type="number" id="preco-mun" value="1600" min="0" step="50">
       </div>
       <button class="btn" onclick="addMun()">Adicionar</button>
     </div>
@@ -286,12 +286,12 @@
     <div class="linha">
       <div class="grupo"><label>Cidade</label>
         <div class="ac-wrap">
-          <input type="text" id="busca-cart" placeholder="Digite o nome da cidade…" autocomplete="off">
+          <input type="text" id="busca-cart" placeholder="Clique para ver os municípios…" autocomplete="off">
           <div class="ac-lista" id="ac-cart"></div>
         </div>
       </div>
       <div class="grupo"><label>Preço (R$/ton)</label>
-        <input type="number" id="preco-cart" value="2800" min="0" step="50">
+        <input type="number" id="preco-cart" value="1600" min="0" step="50">
       </div>
       <button class="btn" onclick="addCart()">Adicionar</button>
       <button class="btn btn-laranja btn-sm" onclick="addTodosCart()">Adicionar todos filtrados</button>
@@ -345,7 +345,7 @@
         <input type="number" id="man-dias" value="30" min="1" max="31">
       </div>
       <div class="grupo"><label>Preço (R$/ton)</label>
-        <input type="number" id="man-preco" value="2800" min="0" step="50">
+        <input type="number" id="man-preco" value="1600" min="0" step="50">
       </div>
       <button class="btn" onclick="calcManual()">Calcular</button>
     </div>
@@ -455,22 +455,28 @@ function filtrar(ctx) {
 // ═══════════════════════════════════════════════════════
 function label(m) { return `${m.municipio} — ${m.uf} (${m.distancia_km} km)`; }
 
+function abrirLista(ctx) {
+  const inpId = ctx==='mun' ? 'busca-mun' : 'busca-cart';
+  const listaId = ctx==='mun' ? 'ac-mun' : 'ac-cart';
+  const inp = document.getElementById(inpId);
+  const lista = document.getElementById(listaId);
+  const t = inp.value.toLowerCase().trim();
+  const res = filtrar(ctx).filter(m => !t || m.municipio.toLowerCase().includes(t) || m.uf.toLowerCase().includes(t)).slice(0,30);
+  if (!res.length) { lista.classList.remove('aberta'); return; }
+  lista.innerHTML = res.map(m =>
+    `<div class="ac-item" onmousedown="escolher(event,'${ctx}',${DB.indexOf(m)})">
+      <span>${label(m)}</span>
+      ${m.vendedor ? `<span class="vend-tag">${m.vendedor}</span>` : ''}
+    </div>`
+  ).join('');
+  lista.classList.add('aberta');
+}
+
 function bind(inpId, listaId, ctx) {
   const inp = document.getElementById(inpId);
   const lista = document.getElementById(listaId);
-  inp.addEventListener('input', () => {
-    const t = inp.value.toLowerCase().trim();
-    if (!t) { lista.classList.remove('aberta'); return; }
-    const res = filtrar(ctx).filter(m => m.municipio.toLowerCase().includes(t) || m.uf.toLowerCase().includes(t)).slice(0,20);
-    if (!res.length) { lista.classList.remove('aberta'); return; }
-    lista.innerHTML = res.map(m =>
-      `<div class="ac-item" onmousedown="escolher(event,'${ctx}',${DB.indexOf(m)})">
-        <span>${label(m)}</span>
-        ${m.vendedor ? `<span class="vend-tag">${m.vendedor}</span>` : ''}
-      </div>`
-    ).join('');
-    lista.classList.add('aberta');
-  });
+  inp.addEventListener('focus', () => abrirLista(ctx));
+  inp.addEventListener('input', () => abrirLista(ctx));
   inp.addEventListener('keydown', e => {
     const items = lista.querySelectorAll('.ac-item');
     let i = [...items].findIndex(x=>x.classList.contains('sel'));
