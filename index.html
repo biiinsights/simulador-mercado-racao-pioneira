@@ -27,7 +27,7 @@
     padding: 14px 36px;
     box-shadow: 0 2px 8px rgba(0,0,0,.2);
   }
-  header img { height: 52px; }
+  header img { height: 52px; mix-blend-mode: multiply; background: transparent; }
   header .divisor { width: 1px; height: 40px; background: rgba(255,255,255,.2); }
   header .titulo { color: #fff; }
   header .titulo h1 { font-size: 17px; font-weight: 800; letter-spacing: -.2px; }
@@ -50,7 +50,7 @@
   .tabs-nav button:hover:not(.ativa) { color: rgba(255,255,255,.85); }
 
   /* ── LAYOUT ──────────────────────────────── */
-  .tab-content { display: none; padding: 28px 36px; max-width: 1120px; margin: 0 auto; }
+  .tab-content { display: none; padding: 28px 36px; max-width: 900px; margin: 0 auto; }
   .tab-content.ativa { display: block; }
 
   /* ── CARD ────────────────────────────────── */
@@ -79,6 +79,10 @@
   .btn-sm { padding: 7px 14px; font-size: 12px; }
   .btn-outline { background: transparent; color: var(--navy); border: 1.5px solid var(--navy); }
   .btn-outline:hover { background: var(--navy); color: #fff; }
+
+  /* ── FILTROS LINHA ───────────────────────── */
+  .filtros-linha { display: flex; align-items: flex-start; gap: 0; flex-wrap: wrap; margin-bottom: 14px; }
+  .filtros-divisor { width: 1px; background: var(--borda); margin: 0 20px; align-self: stretch; min-height: 36px; }
 
   /* ── CHIPS ───────────────────────────────── */
   .chips { display: flex; gap: 7px; flex-wrap: wrap; }
@@ -199,7 +203,7 @@
   <div class="card">
     <div class="card-titulo">Buscar municípios <span class="cnt" id="badge-total">420</span></div>
 
-    <div class="linha">
+    <div class="filtros-linha">
       <div class="grupo"><label>UF</label>
         <div class="chips" id="chips-uf">
           <span class="chip ativo" data-uf="">Todos</span>
@@ -207,6 +211,7 @@
           <span class="chip" data-uf="SP">SP</span>
         </div>
       </div>
+      <div class="filtros-divisor"></div>
       <div class="grupo"><label>Faixa de distância</label>
         <div class="chips" id="chips-faixa">
           <span class="chip ativo" data-faixa="">Todas</span>
@@ -268,7 +273,7 @@
     <div class="card-titulo">Carteira Ativa <span class="cnt" id="badge-cart">63</span></div>
     <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Municípios com vendedor atribuído no app de visitas.</p>
 
-    <div class="linha">
+    <div class="filtros-linha">
       <div class="grupo"><label>UF</label>
         <div class="chips" id="chips-uf-cart">
           <span class="chip ativo" data-uf="">Todos</span>
@@ -276,6 +281,7 @@
           <span class="chip" data-uf="SP">SP</span>
         </div>
       </div>
+      <div class="filtros-divisor"></div>
       <div class="grupo"><label>Vendedor</label>
         <div class="chips" id="chips-vend">
           <span class="chip ativo" data-vend="">Todos</span>
@@ -425,15 +431,18 @@ function setUF(chip, ctx) {
   const id = ctx==='mun' ? '#chips-uf' : '#chips-uf-cart';
   document.querySelectorAll(id+' .chip').forEach(c=>c.classList.remove('ativo'));
   chip.classList.add('ativo');
-  if (ctx==='mun') ufMun = chip.dataset.uf; else ufCart = chip.dataset.uf;
+  if (ctx==='mun') { ufMun = chip.dataset.uf; abrirLista('mun'); renderizar('mun'); }
+  else { ufCart = chip.dataset.uf; abrirLista('cart'); renderizar('cart'); }
 }
 function setFaixa(chip) {
   document.querySelectorAll('#chips-faixa .chip').forEach(c=>c.classList.remove('ativo'));
   chip.classList.add('ativo'); faixaMun = chip.dataset.faixa;
+  abrirLista('mun'); renderizar('mun');
 }
 function setVend(chip) {
   document.querySelectorAll('#chips-vend .chip').forEach(c=>c.classList.remove('ativo'));
   chip.classList.add('ativo'); vendCart = chip.dataset.vend;
+  abrirLista('cart'); renderizar('cart');
 }
 
 // ═══════════════════════════════════════════════════════
@@ -544,7 +553,9 @@ const fRS = n => 'R$ '+n.toLocaleString('pt-BR',{maximumFractionDigits:0});
 // RENDERIZAR RESULTADO
 // ═══════════════════════════════════════════════════════
 function renderizar(ctx) {
-  const lista = ctx==='mun' ? selMun : selCart;
+  const lista = ctx==='mun'
+    ? (selMun.length ? selMun : filtrar('mun'))
+    : (selCart.length ? selCart : filtrar('cart'));
   const preco = parseFloat(document.getElementById('preco-'+ctx).value)||0;
   const card  = document.getElementById('card-res-'+ctx);
   if (!lista.length) { card.style.display='none'; return; }
