@@ -6,216 +6,211 @@
 <title>Simulador de Potencial de Mercado — Rações Pioneira</title>
 <style>
   :root {
-    --navy: #002D72;
-    --laranja: #FE5000;
-    --verde: #78BE21;
-    --cinza-bg: #f4f6fa;
-    --cinza-borda: #dde2ea;
-    --cinza-texto: #5a6476;
-    --branco: #ffffff;
-    --radius: 12px;
-    --shadow: 0 2px 12px rgba(0,45,114,0.10);
+    --navy:    #002D72;
+    --laranja: #F47920;
+    --verde:   #5BAD2A;
+    --bg:      #F2F4F8;
+    --borda:   #DDE2EA;
+    --texto:   #1A2233;
+    --muted:   #6B7694;
+    --branco:  #FFFFFF;
+    --r:       10px;
+    --shadow:  0 2px 10px rgba(0,45,114,.09);
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: system-ui, -apple-system, sans-serif; background: var(--cinza-bg); color: #1a2233; min-height: 100vh; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--bg); color: var(--texto); min-height: 100vh; font-size: 14px; }
 
+  /* ── HEADER ─────────────────────────────── */
   header {
     background: var(--navy);
-    color: #fff;
-    padding: 18px 32px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    display: flex; align-items: center; gap: 20px;
+    padding: 14px 36px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.2);
   }
-  header .logo-bi { font-size: 11px; color: rgba(255,255,255,0.55); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
-  header h1 { font-size: 18px; font-weight: 800; }
-  header p { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 2px; }
+  header img { height: 52px; }
+  header .divisor { width: 1px; height: 40px; background: rgba(255,255,255,.2); }
+  header .titulo { color: #fff; }
+  header .titulo h1 { font-size: 17px; font-weight: 800; letter-spacing: -.2px; }
+  header .titulo p  { font-size: 12px; color: rgba(255,255,255,.6); margin-top: 2px; }
 
+  /* ── TABS ────────────────────────────────── */
   .tabs-nav {
-    display: flex;
-    gap: 0;
     background: var(--navy);
-    padding: 0 32px;
+    display: flex; padding: 0 36px;
     border-bottom: 3px solid var(--laranja);
   }
   .tabs-nav button {
-    background: none;
-    border: none;
-    color: rgba(255,255,255,0.6);
-    font-size: 14px;
-    font-weight: 600;
-    padding: 12px 22px;
-    cursor: pointer;
-    border-bottom: 3px solid transparent;
-    margin-bottom: -3px;
-    transition: color .2s, border-color .2s;
+    background: none; border: none; cursor: pointer;
+    color: rgba(255,255,255,.55); font-size: 13px; font-weight: 700;
+    padding: 11px 20px; letter-spacing: .2px;
+    border-bottom: 3px solid transparent; margin-bottom: -3px;
+    transition: color .18s, border-color .18s;
   }
   .tabs-nav button.ativa { color: #fff; border-bottom-color: var(--laranja); }
-  .tabs-nav button:hover:not(.ativa) { color: rgba(255,255,255,0.85); }
+  .tabs-nav button:hover:not(.ativa) { color: rgba(255,255,255,.85); }
 
-  .tab-content { display: none; padding: 28px 32px; max-width: 1100px; margin: 0 auto; }
+  /* ── LAYOUT ──────────────────────────────── */
+  .tab-content { display: none; padding: 28px 36px; max-width: 1120px; margin: 0 auto; }
   .tab-content.ativa { display: block; }
 
-  .card {
-    background: var(--branco);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 24px;
-    margin-bottom: 20px;
-  }
-  .card h2 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
-  .card h2 .badge { background: var(--laranja); color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: 700; }
+  /* ── CARD ────────────────────────────────── */
+  .card { background: var(--branco); border-radius: var(--r); box-shadow: var(--shadow); padding: 22px 24px; margin-bottom: 18px; }
+  .card-titulo { font-size: 14px; font-weight: 800; color: var(--navy); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+  .card-titulo .cnt { background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 20px; }
 
-  .filtros-linha { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 16px; }
-  .campo-grupo { display: flex; flex-direction: column; gap: 5px; }
-  .campo-grupo label { font-size: 12px; font-weight: 600; color: var(--cinza-texto); text-transform: uppercase; letter-spacing: .5px; }
+  /* ── FORM ────────────────────────────────── */
+  .linha { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 14px; }
+  .grupo { display: flex; flex-direction: column; gap: 5px; }
+  .grupo label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; }
   input[type=text], input[type=number], select {
-    border: 1.5px solid var(--cinza-borda);
-    border-radius: 8px;
-    padding: 8px 12px;
-    font-size: 14px;
-    color: #1a2233;
-    background: #fff;
-    outline: none;
-    transition: border-color .2s;
+    border: 1.5px solid var(--borda); border-radius: 7px;
+    padding: 8px 11px; font-size: 14px; color: var(--texto);
+    background: #fff; outline: none; transition: border-color .18s;
   }
   input[type=text]:focus, input[type=number]:focus, select:focus { border-color: var(--navy); }
-  input[type=text] { min-width: 280px; }
-  input[type=number] { width: 160px; }
+  input[type=text]   { min-width: 260px; }
+  input[type=number] { width: 150px; }
 
-  .btn { background: var(--navy); color: #fff; border: none; border-radius: 8px; padding: 9px 20px; font-size: 14px; font-weight: 700; cursor: pointer; transition: background .2s; }
-  .btn:hover { background: #003d9e; }
+  /* ── BOTÕES ──────────────────────────────── */
+  .btn { background: var(--navy); color: #fff; border: none; border-radius: 7px; padding: 9px 18px; font-size: 13px; font-weight: 700; cursor: pointer; transition: background .18s; white-space: nowrap; }
+  .btn:hover { background: #003fa8; }
   .btn-laranja { background: var(--laranja); }
-  .btn-laranja:hover { background: #d94400; }
-  .btn-sm { padding: 6px 14px; font-size: 12px; }
+  .btn-laranja:hover { background: #d4640a; }
+  .btn-sm { padding: 7px 14px; font-size: 12px; }
+  .btn-outline { background: transparent; color: var(--navy); border: 1.5px solid var(--navy); }
+  .btn-outline:hover { background: var(--navy); color: #fff; }
 
-  /* Autocomplete */
-  .autocomplete-wrap { position: relative; }
-  .autocomplete-lista {
-    position: absolute; top: 100%; left: 0; right: 0; z-index: 100;
-    background: #fff; border: 1.5px solid var(--navy); border-radius: 8px;
-    max-height: 220px; overflow-y: auto; box-shadow: 0 4px 16px rgba(0,45,114,0.15);
-    display: none;
-  }
-  .autocomplete-lista.aberta { display: block; }
-  .autocomplete-item { padding: 9px 14px; font-size: 13px; cursor: pointer; border-bottom: 1px solid #f0f2f7; }
-  .autocomplete-item:last-child { border-bottom: none; }
-  .autocomplete-item:hover, .autocomplete-item.selecionado { background: #eef2fb; color: var(--navy); font-weight: 600; }
-
-  /* Seleção múltipla */
-  .municipios-selecionados { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .tag-municipio {
-    background: var(--navy); color: #fff; border-radius: 20px;
-    padding: 4px 12px; font-size: 12px; font-weight: 600;
-    display: flex; align-items: center; gap: 6px;
-  }
-  .tag-municipio button { background: none; border: none; color: rgba(255,255,255,0.7); cursor: pointer; font-size: 14px; line-height: 1; padding: 0; }
-  .tag-municipio button:hover { color: #fff; }
-
-  /* Resultados */
-  .resultado-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 16px; }
-  .resultado-item { background: var(--cinza-bg); border-radius: 10px; padding: 14px 16px; }
-  .resultado-item .label { font-size: 11px; color: var(--cinza-texto); font-weight: 600; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 4px; }
-  .resultado-item .valor { font-size: 20px; font-weight: 800; color: var(--navy); }
-  .resultado-item .sub { font-size: 12px; color: var(--cinza-texto); margin-top: 2px; }
-  .resultado-item.destaque { background: var(--navy); }
-  .resultado-item.destaque .label { color: rgba(255,255,255,0.65); }
-  .resultado-item.destaque .valor { color: #fff; }
-  .resultado-item.destaque .sub { color: rgba(255,255,255,0.65); }
-  .resultado-item.laranja { background: var(--laranja); }
-  .resultado-item.laranja .label { color: rgba(255,255,255,0.75); }
-  .resultado-item.laranja .valor { color: #fff; }
-  .resultado-item.laranja .sub { color: rgba(255,255,255,0.75); }
-
-  .badge-porte {
-    display: inline-block; border-radius: 20px; padding: 4px 14px;
-    font-size: 12px; font-weight: 700; margin-top: 8px;
-  }
-  .porte-p { background: #e8f5e9; color: #2e7d32; }
-  .porte-m { background: #fff3e0; color: #e65100; }
-  .porte-g { background: #e3eeff; color: var(--navy); }
-
-  .info-vendedor {
-    display: flex; align-items: center; gap: 8px;
-    background: #eef7e6; border-radius: 8px; padding: 10px 14px;
-    font-size: 13px; font-weight: 600; color: #2e6b00; margin-top: 8px;
-  }
-  .info-vendedor.sem { background: #fff3cd; color: #856404; }
-
-  .separador { border: none; border-top: 1.5px solid var(--cinza-borda); margin: 20px 0; }
-
-  /* Tabela de múltiplos municípios */
-  .tabela-resultado { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
-  .tabela-resultado th { background: var(--navy); color: #fff; padding: 10px 12px; text-align: left; font-size: 12px; }
-  .tabela-resultado td { padding: 9px 12px; border-bottom: 1px solid var(--cinza-borda); }
-  .tabela-resultado tr:hover td { background: #f0f4fc; }
-  .tabela-resultado tfoot td { font-weight: 800; background: #eef2fb; color: var(--navy); }
-
-  .totalizador { background: var(--navy); color: #fff; border-radius: var(--radius); padding: 20px 24px; display: flex; gap: 32px; flex-wrap: wrap; margin-top: 16px; }
-  .totalizador .item .l { font-size: 11px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: .5px; }
-  .totalizador .item .v { font-size: 22px; font-weight: 800; }
-
-  /* Filtros chips */
-  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  /* ── CHIPS ───────────────────────────────── */
+  .chips { display: flex; gap: 7px; flex-wrap: wrap; }
   .chip {
-    border: 1.5px solid var(--cinza-borda); border-radius: 20px;
-    padding: 5px 14px; font-size: 12px; font-weight: 600; cursor: pointer;
-    color: var(--cinza-texto); background: #fff; transition: all .15s;
+    border: 1.5px solid var(--borda); border-radius: 20px;
+    padding: 5px 13px; font-size: 12px; font-weight: 600;
+    cursor: pointer; color: var(--muted); background: #fff;
+    transition: all .15s; white-space: nowrap;
   }
   .chip.ativo { background: var(--navy); color: #fff; border-color: var(--navy); }
   .chip:hover:not(.ativo) { border-color: var(--navy); color: var(--navy); }
 
-  .campo-oportunidade { background: #fff8f0; border: 1.5px solid #ffd4b8; border-radius: 10px; padding: 16px; margin-top: 12px; }
-  .campo-oportunidade h3 { font-size: 13px; font-weight: 700; color: var(--laranja); margin-bottom: 10px; }
+  /* ── AUTOCOMPLETE ────────────────────────── */
+  .ac-wrap { position: relative; }
+  .ac-lista {
+    position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 200;
+    background: #fff; border: 1.5px solid var(--navy); border-radius: 8px;
+    max-height: 230px; overflow-y: auto;
+    box-shadow: 0 6px 20px rgba(0,45,114,.14);
+    display: none;
+  }
+  .ac-lista.aberta { display: block; }
+  .ac-item { padding: 9px 13px; font-size: 13px; cursor: pointer; border-bottom: 1px solid #f0f2f7; display: flex; justify-content: space-between; align-items: center; }
+  .ac-item:last-child { border-bottom: none; }
+  .ac-item:hover, .ac-item.sel { background: #EEF2FB; color: var(--navy); }
+  .ac-item .vend-tag { font-size: 11px; font-weight: 700; color: var(--verde); }
 
-  footer { text-align: center; padding: 24px; font-size: 12px; color: var(--cinza-texto); margin-top: 12px; }
+  /* ── TAGS SELECIONADAS ───────────────────── */
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag {
+    background: var(--navy); color: #fff; border-radius: 20px;
+    padding: 4px 12px; font-size: 12px; font-weight: 600;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .tag button { background: none; border: none; color: rgba(255,255,255,.65); cursor: pointer; font-size: 15px; line-height: 1; padding: 0; transition: color .15s; }
+  .tag button:hover { color: #fff; }
+
+  /* ── TOTALIZADOR ─────────────────────────── */
+  .total-bar {
+    background: var(--navy); border-radius: var(--r);
+    padding: 18px 24px; display: flex; gap: 0; flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .total-item { flex: 1; min-width: 140px; padding: 0 20px; border-right: 1px solid rgba(255,255,255,.12); }
+  .total-item:first-child { padding-left: 0; }
+  .total-item:last-child  { border-right: none; }
+  .total-item .tl { font-size: 10px; font-weight: 700; color: rgba(255,255,255,.55); text-transform: uppercase; letter-spacing: .7px; margin-bottom: 4px; }
+  .total-item .tv { font-size: 20px; font-weight: 900; color: #fff; }
+
+  /* ── TABELA ──────────────────────────────── */
+  .tbl-wrap { overflow-x: auto; margin-top: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th { background: var(--navy); color: #fff; padding: 10px 12px; text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; white-space: nowrap; }
+  tbody td { padding: 9px 12px; border-bottom: 1px solid var(--borda); }
+  tbody tr:hover td { background: #F4F7FE; }
+  tfoot td { padding: 10px 12px; background: #EEF2FB; font-weight: 800; color: var(--navy); font-size: 13px; }
+
+  /* ── PORTE BADGE ─────────────────────────── */
+  .porte { display: inline-block; border-radius: 20px; padding: 3px 11px; font-size: 11px; font-weight: 700; }
+  .porte-p { background: #E8F5E9; color: #2E7D32; }
+  .porte-m { background: #FFF3E0; color: #BF360C; }
+  .porte-g { background: #E3EEFF; color: var(--navy); }
+
+  /* ── VENDEDOR INFO ───────────────────────── */
+  .vend-ok  { color: var(--verde); font-weight: 700; }
+  .vend-sem { color: #9A6700; font-weight: 600; font-style: italic; }
+
+  /* ── CARDS RESULTADO (manual) ────────────── */
+  .res-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 14px; }
+  .res-item { background: var(--bg); border-radius: 9px; padding: 14px 16px; }
+  .res-item .rl { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; margin-bottom: 5px; }
+  .res-item .rv { font-size: 22px; font-weight: 900; color: var(--navy); }
+  .res-item .rs { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .res-item.dest { background: var(--navy); }
+  .res-item.dest .rl { color: rgba(255,255,255,.55); }
+  .res-item.dest .rv { color: #fff; }
+  .res-item.lj   { background: var(--laranja); }
+  .res-item.lj .rl { color: rgba(255,255,255,.7); }
+  .res-item.lj .rv { color: #fff; }
+
+  /* ── OPORTUNIDADE ────────────────────────── */
+  .oport-box { background: #FFF8F0; border: 1.5px solid #FFD4B2; border-radius: 9px; padding: 16px 20px; margin-top: 14px; }
+  .oport-box h3 { font-size: 13px; font-weight: 800; color: var(--laranja); margin-bottom: 12px; }
+
+  /* ── FOOTER ──────────────────────────────── */
+  footer { text-align: center; padding: 24px; font-size: 12px; color: var(--muted); }
   footer strong { color: var(--navy); }
 
-  @media (max-width: 600px) {
-    .tab-content { padding: 16px; }
-    header { padding: 14px 16px; }
+  @media (max-width: 640px) {
+    header { padding: 12px 16px; }
     .tabs-nav { padding: 0 8px; overflow-x: auto; }
-    input[type=text] { min-width: 200px; }
-    .resultado-grid { grid-template-columns: 1fr 1fr; }
+    .tab-content { padding: 16px; }
+    .total-item { min-width: 110px; padding: 0 12px; }
   }
 </style>
 </head>
 <body>
 
 <header>
-  <div>
-    <div class="logo-bi">BI Insights · Rações Pioneira</div>
+  <img src="logo-pioneira.png" alt="Rações Pioneira">
+  <div class="divisor"></div>
+  <div class="titulo">
     <h1>Simulador de Potencial de Mercado</h1>
     <p>Ração animal · base de municípios nov/2026</p>
   </div>
 </header>
 
 <nav class="tabs-nav">
-  <button class="ativa" onclick="trocarAba('mapeados', this)">🗺️ Municípios Mapeados</button>
-  <button onclick="trocarAba('carteira', this)">📋 Carteira Ativa</button>
-  <button onclick="trocarAba('manual', this)">✏️ Cálculo Manual</button>
+  <button class="ativa" onclick="trocarAba('mapeados',this)">Municípios Mapeados</button>
+  <button onclick="trocarAba('carteira',this)">Carteira Ativa</button>
+  <button onclick="trocarAba('manual',this)">Cálculo Manual</button>
 </nav>
 
-<!-- ABA 1: MUNICÍPIOS MAPEADOS -->
+<!-- ══════════════════════════════════════════
+     ABA 1 — MUNICÍPIOS MAPEADOS
+══════════════════════════════════════════ -->
 <div id="tab-mapeados" class="tab-content ativa">
   <div class="card">
-    <h2>Buscar municípios <span class="badge" id="badge-total">420</span></h2>
+    <div class="card-titulo">Buscar municípios <span class="cnt" id="badge-total">420</span></div>
 
-    <div class="filtros-linha">
-      <div class="campo-grupo">
-        <label>Filtrar por UF</label>
+    <div class="linha">
+      <div class="grupo"><label>UF</label>
         <div class="chips" id="chips-uf">
           <span class="chip ativo" data-uf="">Todos</span>
           <span class="chip" data-uf="PR">PR</span>
           <span class="chip" data-uf="SP">SP</span>
         </div>
       </div>
-      <div class="campo-grupo">
-        <label>Faixa de distância</label>
+      <div class="grupo"><label>Faixa de distância</label>
         <div class="chips" id="chips-faixa">
           <span class="chip ativo" data-faixa="">Todas</span>
-          <span class="chip" data-faixa="Até 50 km">≤50 km</span>
+          <span class="chip" data-faixa="Até 50 km">até 50 km</span>
           <span class="chip" data-faixa="51 a 100 km">51–100 km</span>
           <span class="chip" data-faixa="101 a 150 km">101–150 km</span>
           <span class="chip" data-faixa="151 a 200 km">151–200 km</span>
@@ -224,127 +219,117 @@
       </div>
     </div>
 
-    <div class="filtros-linha">
-      <div class="campo-grupo">
-        <label>Buscar cidade</label>
-        <div class="autocomplete-wrap">
+    <div class="linha">
+      <div class="grupo"><label>Cidade</label>
+        <div class="ac-wrap">
           <input type="text" id="busca-mun" placeholder="Digite o nome da cidade…" autocomplete="off">
-          <div class="autocomplete-lista" id="lista-auto"></div>
+          <div class="ac-lista" id="ac-mun"></div>
         </div>
       </div>
-      <div class="campo-grupo">
-        <label>Preço da tonelada (R$)</label>
-        <input type="number" id="preco-ton" value="2800" min="0" step="50">
+      <div class="grupo"><label>Preço (R$/ton)</label>
+        <input type="number" id="preco-mun" value="2800" min="0" step="50">
       </div>
-      <button class="btn" onclick="adicionarSelecionados()">+ Adicionar seleção</button>
+      <button class="btn" onclick="addMun()">Adicionar</button>
     </div>
 
-    <div class="municipios-selecionados" id="tags-selecionados"></div>
+    <div class="tags" id="tags-mun"></div>
   </div>
 
-  <div class="card" id="card-resultado-mapeado" style="display:none">
-    <h2>Resultado</h2>
-    <div class="totalizador" id="totalizador-mapeado"></div>
-    <div style="overflow-x:auto; margin-top:16px;">
-      <table class="tabela-resultado" id="tabela-mapeado">
-        <thead>
-          <tr>
-            <th>Município</th><th>UF</th><th>Dist.</th><th>Vendedor</th>
-            <th>Rebanho</th><th>Mercado (t/mês)</th><th>Potencial (R$/mês)</th><th>Porte</th>
-          </tr>
-        </thead>
-        <tbody id="tbody-mapeado"></tbody>
-        <tfoot id="tfoot-mapeado"></tfoot>
+  <div class="card" id="card-res-mun" style="display:none">
+    <div class="card-titulo">Resultado</div>
+    <div class="total-bar" id="tot-mun"></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th>Município</th><th>UF</th><th>Dist.</th><th>Vendedor</th>
+          <th>Rebanho</th><th>Mercado (t/mês)</th><th>Potencial (R$/mês)</th><th>Porte</th>
+        </tr></thead>
+        <tbody id="tb-mun"></tbody>
+        <tfoot id="tf-mun"></tfoot>
       </table>
     </div>
-    <div class="campo-oportunidade" id="oport-mapeado" style="display:none">
-      <h3>🎯 Oportunidade não explorada</h3>
-      <div class="filtros-linha">
-        <div class="campo-grupo">
-          <label>Volume atual vendido (ton/mês)</label>
-          <input type="number" id="vendido-mapeado" placeholder="0" min="0" step="0.1" oninput="calcularOportunidade('mapeado')">
+    <div class="oport-box" id="oport-mun" style="display:none">
+      <h3>Oportunidade não explorada</h3>
+      <div class="linha">
+        <div class="grupo"><label>Volume atual vendido (ton/mês)</label>
+          <input type="number" id="vend-mun" placeholder="0" min="0" step="0.1" oninput="calcOport('mun')">
         </div>
       </div>
-      <div id="resultado-oport-mapeado"></div>
+      <div id="res-oport-mun"></div>
     </div>
   </div>
 </div>
 
-<!-- ABA 2: CARTEIRA ATIVA -->
+<!-- ══════════════════════════════════════════
+     ABA 2 — CARTEIRA ATIVA
+══════════════════════════════════════════ -->
 <div id="tab-carteira" class="tab-content">
   <div class="card">
-    <h2>Carteira Ativa <span class="badge" id="badge-carteira">63</span></h2>
-    <p style="font-size:13px; color:var(--cinza-texto); margin-bottom:16px;">Municípios com vendedor atribuído no app de visitas.</p>
+    <div class="card-titulo">Carteira Ativa <span class="cnt" id="badge-cart">63</span></div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Municípios com vendedor atribuído no app de visitas.</p>
 
-    <div class="filtros-linha">
-      <div class="campo-grupo">
-        <label>Filtrar por UF</label>
+    <div class="linha">
+      <div class="grupo"><label>UF</label>
         <div class="chips" id="chips-uf-cart">
           <span class="chip ativo" data-uf="">Todos</span>
           <span class="chip" data-uf="PR">PR</span>
           <span class="chip" data-uf="SP">SP</span>
         </div>
       </div>
-      <div class="campo-grupo">
-        <label>Filtrar por vendedor</label>
-        <div class="chips" id="chips-vendedor">
+      <div class="grupo"><label>Vendedor</label>
+        <div class="chips" id="chips-vend">
           <span class="chip ativo" data-vend="">Todos</span>
         </div>
       </div>
     </div>
 
-    <div class="filtros-linha" style="margin-top:8px;">
-      <div class="campo-grupo">
-        <label>Buscar cidade</label>
-        <div class="autocomplete-wrap">
+    <div class="linha">
+      <div class="grupo"><label>Cidade</label>
+        <div class="ac-wrap">
           <input type="text" id="busca-cart" placeholder="Digite o nome da cidade…" autocomplete="off">
-          <div class="autocomplete-lista" id="lista-auto-cart"></div>
+          <div class="ac-lista" id="ac-cart"></div>
         </div>
       </div>
-      <div class="campo-grupo">
-        <label>Preço da tonelada (R$)</label>
-        <input type="number" id="preco-ton-cart" value="2800" min="0" step="50">
+      <div class="grupo"><label>Preço (R$/ton)</label>
+        <input type="number" id="preco-cart" value="2800" min="0" step="50">
       </div>
-      <button class="btn" onclick="adicionarSelecionadosCart()">+ Adicionar</button>
-      <button class="btn btn-laranja btn-sm" onclick="adicionarTodosCarteira()">Adicionar todos filtrados</button>
+      <button class="btn" onclick="addCart()">Adicionar</button>
+      <button class="btn btn-laranja btn-sm" onclick="addTodosCart()">Adicionar todos filtrados</button>
     </div>
 
-    <div class="municipios-selecionados" id="tags-cart"></div>
+    <div class="tags" id="tags-cart"></div>
   </div>
 
-  <div class="card" id="card-resultado-cart" style="display:none">
-    <h2>Resultado — Carteira Ativa</h2>
-    <div class="totalizador" id="totalizador-cart"></div>
-    <div style="overflow-x:auto; margin-top:16px;">
-      <table class="tabela-resultado" id="tabela-cart">
-        <thead>
-          <tr>
-            <th>Município</th><th>UF</th><th>Vendedor</th>
-            <th>Rebanho</th><th>Mercado (t/mês)</th><th>Potencial (R$/mês)</th><th>Porte</th>
-          </tr>
-        </thead>
-        <tbody id="tbody-cart"></tbody>
-        <tfoot id="tfoot-cart"></tfoot>
+  <div class="card" id="card-res-cart" style="display:none">
+    <div class="card-titulo">Resultado — Carteira Ativa</div>
+    <div class="total-bar" id="tot-cart"></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th>Município</th><th>UF</th><th>Vendedor</th>
+          <th>Rebanho</th><th>Mercado (t/mês)</th><th>Potencial (R$/mês)</th><th>Porte</th>
+        </tr></thead>
+        <tbody id="tb-cart"></tbody>
+        <tfoot id="tf-cart"></tfoot>
       </table>
     </div>
   </div>
 </div>
 
-<!-- ABA 3: CÁLCULO MANUAL -->
+<!-- ══════════════════════════════════════════
+     ABA 3 — CÁLCULO MANUAL
+══════════════════════════════════════════ -->
 <div id="tab-manual" class="tab-content">
   <div class="card">
-    <h2>✏️ Cálculo Manual — cidade não mapeada</h2>
-    <div class="filtros-linha">
-      <div class="campo-grupo">
-        <label>Nome da cidade (opcional)</label>
-        <input type="text" id="man-cidade" placeholder="Ex.: Cornélio Procópio — PR" style="min-width:240px;">
+    <div class="card-titulo">Cálculo Manual — cidade não mapeada</div>
+    <div class="linha">
+      <div class="grupo"><label>Nome da cidade (opcional)</label>
+        <input type="text" id="man-cidade" placeholder="Ex.: Cornélio Procópio — PR" style="min-width:240px">
       </div>
-      <div class="campo-grupo">
-        <label>Nº de cabeças</label>
-        <input type="number" id="man-cabecas" value="10000" min="0" step="100">
+      <div class="grupo"><label>Cabeças</label>
+        <input type="number" id="man-cab" value="10000" min="0" step="100">
       </div>
-      <div class="campo-grupo">
-        <label>Tipo de criação</label>
+      <div class="grupo"><label>Tipo de criação</label>
         <select id="man-tipo">
           <option value="corte">Corte</option>
           <option value="leite">Leite</option>
@@ -352,408 +337,314 @@
         </select>
       </div>
     </div>
-    <div class="filtros-linha">
-      <div class="campo-grupo">
-        <label>Consumo (kg/cabeça/dia)</label>
-        <input type="number" id="man-consumo" value="3" min="0.1" step="0.1">
+    <div class="linha">
+      <div class="grupo"><label>Consumo (kg/cab/dia)</label>
+        <input type="number" id="man-cons" value="3" min="0.1" step="0.1">
       </div>
-      <div class="campo-grupo">
-        <label>Dias por mês</label>
+      <div class="grupo"><label>Dias/mês</label>
         <input type="number" id="man-dias" value="30" min="1" max="31">
       </div>
-      <div class="campo-grupo">
-        <label>Preço da tonelada (R$)</label>
+      <div class="grupo"><label>Preço (R$/ton)</label>
         <input type="number" id="man-preco" value="2800" min="0" step="50">
       </div>
-      <button class="btn" onclick="calcularManual()">Calcular</button>
+      <button class="btn" onclick="calcManual()">Calcular</button>
     </div>
   </div>
 
-  <div class="card" id="card-manual-resultado" style="display:none">
-    <h2>Resultado — <span id="man-titulo-cidade">Cálculo manual</span></h2>
-    <div class="resultado-grid" id="grid-manual"></div>
-    <div class="campo-oportunidade" style="margin-top:16px;">
-      <h3>🎯 Oportunidade não explorada</h3>
-      <div class="filtros-linha">
-        <div class="campo-grupo">
-          <label>Volume atual vendido (ton/mês)</label>
-          <input type="number" id="man-vendido" placeholder="0" min="0" step="0.1" oninput="calcularOportunidade('manual')">
+  <div class="card" id="card-manual" style="display:none">
+    <div class="card-titulo" id="man-titulo">Resultado</div>
+    <div class="res-grid" id="grid-manual"></div>
+    <div class="oport-box" style="margin-top:16px">
+      <h3>Oportunidade não explorada</h3>
+      <div class="linha">
+        <div class="grupo"><label>Volume atual vendido (ton/mês)</label>
+          <input type="number" id="vend-man" placeholder="0" min="0" step="0.1" oninput="calcOport('man')">
         </div>
       </div>
-      <div id="resultado-oport-manual"></div>
+      <div id="res-oport-man"></div>
     </div>
   </div>
 </div>
 
-<footer>Powered by <strong>BI Insights</strong> · Simulador de Potencial de Mercado · Rações Pioneira</footer>
+<footer>Powered by <strong>BI Insights</strong> &nbsp;·&nbsp; Simulador de Potencial de Mercado &nbsp;·&nbsp; Rações Pioneira</footer>
 
 <script>
-// ═══════════════════════════════════════════════
-// DADOS
-// ═══════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════
+// ESTADO
+// ═══════════════════════════════════════════════════════
 let DB = [];
-let filtroUF = '';
-let filtroFaixa = '';
-let filtroUFCart = '';
-let filtroVend = '';
-let municipioAtualMapeado = null;
-let municipioAtualCart = null;
-let selecionadosMapeados = []; // array de objetos
-let selecionadosCart = [];
+let ufMun = '', faixaMun = '', ufCart = '', vendCart = '';
+let ativMun = null, ativCart = null;
+let selMun = [], selCart = [];
 
-const FAIXAS_PORTE = { p: 500000, m: 2000000 };
-
-// ═══════════════════════════════════════════════
-// INICIALIZAÇÃO
-// ═══════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════
+// BOOT
+// ═══════════════════════════════════════════════════════
 fetch('municipios.json')
   .then(r => r.json())
-  .then(data => {
-    DB = data;
-    inicializar();
-  })
+  .then(data => { DB = data; boot(); })
   .catch(() => {
-    document.body.innerHTML = '<div style="padding:40px;text-align:center;color:#c00"><h2>Erro ao carregar municipios.json</h2><p>Certifique-se que o arquivo está na mesma pasta que o index.html.</p></div>';
+    document.body.innerHTML = '<div style="padding:48px;text-align:center"><h2 style="color:#c00">Erro ao carregar municipios.json</h2><p style="margin-top:8px;color:#555">Certifique-se que o arquivo está na mesma pasta que o index.html.</p></div>';
   });
 
-function inicializar() {
-  // Badge total
+function boot() {
   document.getElementById('badge-total').textContent = DB.length;
-  // Vendedores chips
-  const vendedores = [...new Set(DB.filter(m => m.vendedor).map(m => m.vendedor))].sort();
-  const cont = document.getElementById('chips-vendedor');
-  vendedores.forEach(v => {
+  const vends = [...new Set(DB.filter(m=>m.vendedor).map(m=>m.vendedor))].sort();
+  const cont = document.getElementById('chips-vend');
+  vends.forEach(v => {
     const c = document.createElement('span');
     c.className = 'chip'; c.dataset.vend = v; c.textContent = v;
-    c.onclick = () => setChipVend(c);
+    c.onclick = () => setVend(c);
     cont.appendChild(c);
   });
-  // Badge carteira
-  document.getElementById('badge-carteira').textContent = DB.filter(m => m.vendedor).length;
-  // Eventos chips UF
-  document.querySelectorAll('#chips-uf .chip').forEach(c => c.onclick = () => setChipUF(c, 'mapeados'));
-  document.querySelectorAll('#chips-uf-cart .chip').forEach(c => c.onclick = () => setChipUF(c, 'cart'));
-  document.querySelectorAll('#chips-faixa .chip').forEach(c => c.onclick = () => setChipFaixa(c));
-  // Autocomplete
-  const inp = document.getElementById('busca-mun');
-  inp.addEventListener('input', () => atualizarAutocomplete('mapeados'));
-  inp.addEventListener('keydown', e => navAutocomplete(e, 'mapeados'));
-  document.getElementById('busca-cart').addEventListener('input', () => atualizarAutocomplete('cart'));
-  document.getElementById('busca-cart').addEventListener('keydown', e => navAutocomplete(e, 'cart'));
+  document.getElementById('badge-cart').textContent = DB.filter(m=>m.vendedor).length;
+
+  // chips UF
+  document.querySelectorAll('#chips-uf .chip').forEach(c => c.onclick = () => setUF(c,'mun'));
+  document.querySelectorAll('#chips-uf-cart .chip').forEach(c => c.onclick = () => setUF(c,'cart'));
+  document.querySelectorAll('#chips-faixa .chip').forEach(c => c.onclick = () => setFaixa(c));
+
+  // autocomplete
+  bind('busca-mun','ac-mun','mun');
+  bind('busca-cart','ac-cart','cart');
+
+  // fechar ao clicar fora
   document.addEventListener('click', e => {
-    if (!e.target.closest('.autocomplete-wrap')) {
-      document.querySelectorAll('.autocomplete-lista').forEach(l => l.classList.remove('aberta'));
-    }
+    if (!e.target.closest('.ac-wrap')) document.querySelectorAll('.ac-lista').forEach(l=>l.classList.remove('aberta'));
   });
+
+  // preço ao vivo
+  document.getElementById('preco-mun').addEventListener('input', () => renderizar('mun'));
+  document.getElementById('preco-cart').addEventListener('input', () => renderizar('cart'));
 }
 
-// ═══════════════════════════════════════════════
-// CHIPS / FILTROS
-// ═══════════════════════════════════════════════
-function setChipUF(chip, ctx) {
-  const grupo = ctx === 'cart' ? '#chips-uf-cart' : '#chips-uf';
-  document.querySelectorAll(grupo + ' .chip').forEach(c => c.classList.remove('ativo'));
+// ═══════════════════════════════════════════════════════
+// CHIPS
+// ═══════════════════════════════════════════════════════
+function setUF(chip, ctx) {
+  const id = ctx==='mun' ? '#chips-uf' : '#chips-uf-cart';
+  document.querySelectorAll(id+' .chip').forEach(c=>c.classList.remove('ativo'));
   chip.classList.add('ativo');
-  if (ctx === 'cart') filtroUFCart = chip.dataset.uf;
-  else filtroUF = chip.dataset.uf;
+  if (ctx==='mun') ufMun = chip.dataset.uf; else ufCart = chip.dataset.uf;
 }
-function setChipFaixa(chip) {
-  document.querySelectorAll('#chips-faixa .chip').forEach(c => c.classList.remove('ativo'));
-  chip.classList.add('ativo');
-  filtroFaixa = chip.dataset.faixa;
+function setFaixa(chip) {
+  document.querySelectorAll('#chips-faixa .chip').forEach(c=>c.classList.remove('ativo'));
+  chip.classList.add('ativo'); faixaMun = chip.dataset.faixa;
 }
-function setChipVend(chip) {
-  document.querySelectorAll('#chips-vendedor .chip').forEach(c => c.classList.remove('ativo'));
-  chip.classList.add('ativo');
-  filtroVend = chip.dataset.vend;
+function setVend(chip) {
+  document.querySelectorAll('#chips-vend .chip').forEach(c=>c.classList.remove('ativo'));
+  chip.classList.add('ativo'); vendCart = chip.dataset.vend;
 }
 
-// ═══════════════════════════════════════════════
-// AUTOCOMPLETE
-// ═══════════════════════════════════════════════
-function municipiosFiltrados(ctx) {
+// ═══════════════════════════════════════════════════════
+// FILTRO
+// ═══════════════════════════════════════════════════════
+function filtrar(ctx) {
   return DB.filter(m => {
-    if (ctx === 'cart' && !m.vendedor) return false;
-    if (ctx === 'cart' && filtroUFCart && m.uf !== filtroUFCart) return false;
-    if (ctx === 'cart' && filtroVend && m.vendedor !== filtroVend) return false;
-    if (ctx === 'mapeados' && filtroUF && m.uf !== filtroUF) return false;
-    if (ctx === 'mapeados' && filtroFaixa && m.faixa !== filtroFaixa) return false;
+    if (ctx==='cart' && !m.vendedor) return false;
+    if (ctx==='cart' && ufCart   && m.uf       !== ufCart)   return false;
+    if (ctx==='cart' && vendCart && m.vendedor !== vendCart) return false;
+    if (ctx==='mun'  && ufMun    && m.uf       !== ufMun)    return false;
+    if (ctx==='mun'  && faixaMun && m.faixa    !== faixaMun) return false;
     return true;
   });
 }
 
-function labelMunicipio(m) {
-  return `${m.municipio} — ${m.uf} (${m.distancia_km} km)`;
-}
+// ═══════════════════════════════════════════════════════
+// AUTOCOMPLETE
+// ═══════════════════════════════════════════════════════
+function label(m) { return `${m.municipio} — ${m.uf} (${m.distancia_km} km)`; }
 
-function atualizarAutocomplete(ctx) {
-  const inputId = ctx === 'cart' ? 'busca-cart' : 'busca-mun';
-  const listaId = ctx === 'cart' ? 'lista-auto-cart' : 'lista-auto';
-  const inp = document.getElementById(inputId);
+function bind(inpId, listaId, ctx) {
+  const inp = document.getElementById(inpId);
   const lista = document.getElementById(listaId);
-  const termo = inp.value.toLowerCase().trim();
-  if (!termo) { lista.classList.remove('aberta'); return; }
-  const filtrados = municipiosFiltrados(ctx).filter(m =>
-    m.municipio.toLowerCase().includes(termo) || m.uf.toLowerCase().includes(termo)
-  ).slice(0, 20);
-  if (!filtrados.length) { lista.classList.remove('aberta'); return; }
-  lista.innerHTML = filtrados.map((m, i) =>
-    `<div class="autocomplete-item" data-idx="${i}" onmousedown="selecionarItem(event,'${ctx}',${DB.indexOf(m)})">${labelMunicipio(m)}${m.vendedor ? ` <span style="color:var(--verde);font-size:11px">● ${m.vendedor}</span>` : ''}</div>`
-  ).join('');
-  lista.classList.add('aberta');
-  lista._filtrados = filtrados;
-}
-
-function selecionarItem(e, ctx, dbIdx) {
-  e.preventDefault();
-  const m = DB[dbIdx];
-  const inputId = ctx === 'cart' ? 'busca-cart' : 'busca-mun';
-  const listaId = ctx === 'cart' ? 'lista-auto-cart' : 'lista-auto';
-  document.getElementById(inputId).value = labelMunicipio(m);
-  document.getElementById(listaId).classList.remove('aberta');
-  if (ctx === 'cart') municipioAtualCart = m;
-  else municipioAtualMapeado = m;
-}
-
-function navAutocomplete(e, ctx) {
-  const listaId = ctx === 'cart' ? 'lista-auto-cart' : 'lista-auto';
-  const lista = document.getElementById(listaId);
-  const items = lista.querySelectorAll('.autocomplete-item');
-  let atual = [...items].findIndex(i => i.classList.contains('selecionado'));
-  if (e.key === 'ArrowDown') { e.preventDefault(); if (atual < items.length-1) { items[atual]?.classList.remove('selecionado'); items[atual+1].classList.add('selecionado'); } }
-  if (e.key === 'ArrowUp') { e.preventDefault(); if (atual > 0) { items[atual].classList.remove('selecionado'); items[atual-1].classList.add('selecionado'); } }
-  if (e.key === 'Enter' && atual >= 0) { e.preventDefault(); items[atual].dispatchEvent(new MouseEvent('mousedown')); }
-  if (e.key === 'Escape') lista.classList.remove('aberta');
-}
-
-// ═══════════════════════════════════════════════
-// ADICIONAR / REMOVER SELECIONADOS
-// ═══════════════════════════════════════════════
-function adicionarSelecionados() {
-  if (!municipioAtualMapeado) return;
-  if (selecionadosMapeados.find(m => m.codigo_ibge === municipioAtualMapeado.codigo_ibge)) return;
-  selecionadosMapeados.push(municipioAtualMapeado);
-  document.getElementById('busca-mun').value = '';
-  municipioAtualMapeado = null;
-  renderizarTags('mapeados');
-  renderizarResultado('mapeados');
-}
-
-function adicionarSelecionadosCart() {
-  if (!municipioAtualCart) return;
-  if (selecionadosCart.find(m => m.codigo_ibge === municipioAtualCart.codigo_ibge)) return;
-  selecionadosCart.push(municipioAtualCart);
-  document.getElementById('busca-cart').value = '';
-  municipioAtualCart = null;
-  renderizarTags('cart');
-  renderizarResultado('cart');
-}
-
-function adicionarTodosCarteira() {
-  const filtrados = municipiosFiltrados('cart');
-  filtrados.forEach(m => {
-    if (!selecionadosCart.find(s => s.codigo_ibge === m.codigo_ibge)) selecionadosCart.push(m);
+  inp.addEventListener('input', () => {
+    const t = inp.value.toLowerCase().trim();
+    if (!t) { lista.classList.remove('aberta'); return; }
+    const res = filtrar(ctx).filter(m => m.municipio.toLowerCase().includes(t) || m.uf.toLowerCase().includes(t)).slice(0,20);
+    if (!res.length) { lista.classList.remove('aberta'); return; }
+    lista.innerHTML = res.map(m =>
+      `<div class="ac-item" onmousedown="escolher(event,'${ctx}',${DB.indexOf(m)})">
+        <span>${label(m)}</span>
+        ${m.vendedor ? `<span class="vend-tag">${m.vendedor}</span>` : ''}
+      </div>`
+    ).join('');
+    lista.classList.add('aberta');
   });
-  renderizarTags('cart');
-  renderizarResultado('cart');
+  inp.addEventListener('keydown', e => {
+    const items = lista.querySelectorAll('.ac-item');
+    let i = [...items].findIndex(x=>x.classList.contains('sel'));
+    if (e.key==='ArrowDown')  { e.preventDefault(); items[i]?.classList.remove('sel'); items[Math.min(i+1,items.length-1)].classList.add('sel'); }
+    if (e.key==='ArrowUp')    { e.preventDefault(); if(i>0){items[i].classList.remove('sel'); items[i-1].classList.add('sel');} }
+    if (e.key==='Enter' && i>=0) { e.preventDefault(); items[i].dispatchEvent(new MouseEvent('mousedown')); }
+    if (e.key==='Escape') lista.classList.remove('aberta');
+  });
 }
 
+function escolher(e, ctx, idx) {
+  e.preventDefault();
+  const m = DB[idx];
+  if (ctx==='mun') { ativMun = m; document.getElementById('busca-mun').value = label(m); }
+  else             { ativCart = m; document.getElementById('busca-cart').value = label(m); }
+  document.querySelectorAll('.ac-lista').forEach(l=>l.classList.remove('aberta'));
+}
+
+// ═══════════════════════════════════════════════════════
+// ADICIONAR / REMOVER
+// ═══════════════════════════════════════════════════════
+function addMun() {
+  if (!ativMun) return;
+  if (!selMun.find(m=>m.codigo_ibge===ativMun.codigo_ibge)) selMun.push(ativMun);
+  document.getElementById('busca-mun').value = ''; ativMun = null;
+  renderizarTags('mun'); renderizar('mun');
+}
+function addCart() {
+  if (!ativCart) return;
+  if (!selCart.find(m=>m.codigo_ibge===ativCart.codigo_ibge)) selCart.push(ativCart);
+  document.getElementById('busca-cart').value = ''; ativCart = null;
+  renderizarTags('cart'); renderizar('cart');
+}
+function addTodosCart() {
+  filtrar('cart').forEach(m => { if (!selCart.find(s=>s.codigo_ibge===m.codigo_ibge)) selCart.push(m); });
+  renderizarTags('cart'); renderizar('cart');
+}
 function remover(ctx, ibge) {
-  if (ctx === 'mapeados') selecionadosMapeados = selecionadosMapeados.filter(m => m.codigo_ibge !== ibge);
-  else selecionadosCart = selecionadosCart.filter(m => m.codigo_ibge !== ibge);
-  renderizarTags(ctx);
-  renderizarResultado(ctx);
+  if (ctx==='mun') selMun = selMun.filter(m=>m.codigo_ibge!==ibge);
+  else             selCart = selCart.filter(m=>m.codigo_ibge!==ibge);
+  renderizarTags(ctx); renderizar(ctx);
 }
-
 function renderizarTags(ctx) {
-  const lista = ctx === 'mapeados' ? selecionadosMapeados : selecionadosCart;
-  const cont = document.getElementById(ctx === 'mapeados' ? 'tags-selecionados' : 'tags-cart');
-  cont.innerHTML = lista.map(m =>
-    `<span class="tag-municipio">${m.municipio} — ${m.uf}
-      <button onclick="remover('${ctx}', ${m.codigo_ibge})" title="Remover">×</button>
+  const lista = ctx==='mun' ? selMun : selCart;
+  document.getElementById('tags-'+ctx).innerHTML = lista.map(m =>
+    `<span class="tag">${m.municipio} — ${m.uf}
+      <button onclick="remover('${ctx}',${m.codigo_ibge})" title="Remover">&times;</button>
     </span>`
   ).join('');
 }
 
-// ═══════════════════════════════════════════════
-// CÁLCULOS E RENDERIZAÇÃO
-// ═══════════════════════════════════════════════
-function porte(val) {
-  if (val < FAIXAS_PORTE.p) return { label: 'Pequeno', cls: 'porte-p' };
-  if (val < FAIXAS_PORTE.m) return { label: 'Médio', cls: 'porte-m' };
-  return { label: 'Grande', cls: 'porte-g' };
+// ═══════════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════════
+function porte(v) {
+  if (v < 500000)   return ['Pequeno','porte-p'];
+  if (v < 2000000)  return ['Médio','porte-m'];
+  return ['Grande','porte-g'];
 }
+const f0 = n => n.toLocaleString('pt-BR',{maximumFractionDigits:0});
+const f1 = n => n.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const fRS = n => 'R$ '+n.toLocaleString('pt-BR',{maximumFractionDigits:0});
 
-function fmt(n) { return n.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 }); }
-function fmtRS(n) { return 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 }); }
-function fmtT(n) { return n.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' t'; }
-
-function renderizarResultado(ctx) {
-  const lista = ctx === 'mapeados' ? selecionadosMapeados : selecionadosCart;
-  const precoId = ctx === 'mapeados' ? 'preco-ton' : 'preco-ton-cart';
-  const preco = parseFloat(document.getElementById(precoId).value) || 0;
-  const cardId = ctx === 'mapeados' ? 'card-resultado-mapeado' : 'card-resultado-cart';
-  const card = document.getElementById(cardId);
-
-  if (!lista.length) { card.style.display = 'none'; return; }
+// ═══════════════════════════════════════════════════════
+// RENDERIZAR RESULTADO
+// ═══════════════════════════════════════════════════════
+function renderizar(ctx) {
+  const lista = ctx==='mun' ? selMun : selCart;
+  const preco = parseFloat(document.getElementById('preco-'+ctx).value)||0;
+  const card  = document.getElementById('card-res-'+ctx);
+  if (!lista.length) { card.style.display='none'; return; }
   card.style.display = 'block';
 
-  const tbodyId = ctx === 'mapeados' ? 'tbody-mapeado' : 'tbody-cart';
-  const tfootId = ctx === 'mapeados' ? 'tfoot-mapeado' : 'tfoot-cart';
-  const totId = ctx === 'mapeados' ? 'totalizador-mapeado' : 'totalizador-cart';
-
-  let totalT = 0, totalRS = 0, totalRebanho = 0;
-
+  let totT=0, totRS=0, totReb=0;
   const linhas = lista.map(m => {
-    const potRS = m.mercado_t_mes * preco;
-    totalT += m.mercado_t_mes;
-    totalRS += potRS;
-    totalRebanho += m.rebanho_bovino;
-    const p = porte(potRS);
-    const vendInfo = m.vendedor
-      ? `<span style="color:var(--verde);font-weight:700">● ${m.vendedor}</span>`
-      : `<span style="color:#856404">⚠ sem vendedor</span>`;
-    if (ctx === 'mapeados') {
-      return `<tr>
-        <td><strong>${m.municipio}</strong></td>
-        <td>${m.uf}</td>
-        <td>${m.distancia_km} km</td>
-        <td>${vendInfo}</td>
-        <td>${fmt(m.rebanho_bovino)}</td>
-        <td>${fmtT(m.mercado_t_mes)}</td>
-        <td>${fmtRS(potRS)}</td>
-        <td><span class="badge-porte ${p.cls}">${p.label}</span></td>
-      </tr>`;
-    } else {
-      return `<tr>
-        <td><strong>${m.municipio}</strong></td>
-        <td>${m.uf}</td>
-        <td>${vendInfo}</td>
-        <td>${fmt(m.rebanho_bovino)}</td>
-        <td>${fmtT(m.mercado_t_mes)}</td>
-        <td>${fmtRS(potRS)}</td>
-        <td><span class="badge-porte ${porte(potRS).cls}">${porte(potRS).label}</span></td>
-      </tr>`;
-    }
+    const pot = m.mercado_t_mes * preco;
+    totT += m.mercado_t_mes; totRS += pot; totReb += m.rebanho_bovino;
+    const [pl,pc] = porte(pot);
+    const vInfo = m.vendedor
+      ? `<span class="vend-ok">${m.vendedor}</span>`
+      : `<span class="vend-sem">sem vendedor</span>`;
+    if (ctx==='mun') return `<tr>
+      <td><strong>${m.municipio}</strong></td><td>${m.uf}</td><td>${m.distancia_km} km</td>
+      <td>${vInfo}</td><td>${f0(m.rebanho_bovino)}</td>
+      <td>${f1(m.mercado_t_mes)} t</td><td>${fRS(pot)}</td>
+      <td><span class="porte ${pc}">${pl}</span></td></tr>`;
+    return `<tr>
+      <td><strong>${m.municipio}</strong></td><td>${m.uf}</td>
+      <td>${vInfo}</td><td>${f0(m.rebanho_bovino)}</td>
+      <td>${f1(m.mercado_t_mes)} t</td><td>${fRS(pot)}</td>
+      <td><span class="porte ${porte(pot)[1]}">${porte(pot)[0]}</span></td></tr>`;
   }).join('');
 
-  document.getElementById(tbodyId).innerHTML = linhas;
+  document.getElementById('tb-'+ctx).innerHTML = linhas;
 
-  const pTot = porte(totalRS);
-  const footCols = ctx === 'mapeados' ? 4 : 3;
-  document.getElementById(tfootId).innerHTML = `<tr>
-    <td colspan="${footCols}"><strong>TOTAL (${lista.length} municípios)</strong></td>
-    <td>${fmt(totalRebanho)}</td>
-    <td>${fmtT(totalT)}</td>
-    <td>${fmtRS(totalRS)}</td>
-    <td><span class="badge-porte ${pTot.cls}">${pTot.label}</span></td>
-  </tr>`;
+  const cols = ctx==='mun' ? 4 : 3;
+  const [pl,pc] = porte(totRS);
+  document.getElementById('tf-'+ctx).innerHTML = `<tr>
+    <td colspan="${cols}"><strong>TOTAL — ${lista.length} município${lista.length>1?'s':''}</strong></td>
+    <td>${f0(totReb)}</td><td>${f1(totT)} t</td><td>${fRS(totRS)}</td>
+    <td><span class="porte ${pc}">${pl}</span></td></tr>`;
 
-  document.getElementById(totId).innerHTML = `
-    <div class="item"><div class="l">Municípios</div><div class="v">${lista.length}</div></div>
-    <div class="item"><div class="l">Rebanho total</div><div class="v">${fmt(totalRebanho)} cab.</div></div>
-    <div class="item"><div class="l">Mercado total</div><div class="v">${fmtT(totalT)}/mês</div></div>
-    <div class="item"><div class="l">Potencial mensal</div><div class="v">${fmtRS(totalRS)}</div></div>
-    <div class="item"><div class="l">Potencial anual</div><div class="v">${fmtRS(totalRS * 12)}</div></div>
-  `;
+  document.getElementById('tot-'+ctx).innerHTML = `
+    <div class="total-item"><div class="tl">Municípios</div><div class="tv">${lista.length}</div></div>
+    <div class="total-item"><div class="tl">Rebanho total</div><div class="tv">${f0(totReb)} cab.</div></div>
+    <div class="total-item"><div class="tl">Mercado total</div><div class="tv">${f1(totT)} t/mês</div></div>
+    <div class="total-item"><div class="tl">Potencial mensal</div><div class="tv">${fRS(totRS)}</div></div>
+    <div class="total-item"><div class="tl">Potencial anual</div><div class="tv">${fRS(totRS*12)}</div></div>`;
 
-  if (ctx === 'mapeados') {
-    document.getElementById('oport-mapeado').style.display = 'block';
-    document.getElementById('vendido-mapeado').dataset.total = totalRS;
-    document.getElementById('vendido-mapeado').dataset.tont = totalT;
+  if (ctx==='mun') {
+    const ob = document.getElementById('oport-mun');
+    ob.style.display = 'block';
+    const inp = document.getElementById('vend-mun');
+    inp.dataset.tot = totRS; inp.dataset.tont = totT;
+    inp.value = ''; document.getElementById('res-oport-mun').innerHTML = '';
   }
 }
 
-function calcularOportunidade(ctx) {
-  const vendidoId = ctx === 'manual' ? 'man-vendido' : 'vendido-mapeado';
-  const resultId = ctx === 'manual' ? 'resultado-oport-manual' : 'resultado-oport-mapeado';
-  const inp = document.getElementById(vendidoId);
-  const vendidoT = parseFloat(inp.value) || 0;
-
-  let totalRS, totalT;
-  if (ctx === 'manual') {
-    totalRS = parseFloat(inp.dataset.total || 0);
-    totalT = parseFloat(inp.dataset.tont || 0);
-  } else {
-    totalRS = parseFloat(document.getElementById('vendido-mapeado').dataset.total || 0);
-    totalT = parseFloat(document.getElementById('vendido-mapeado').dataset.tont || 0);
-    const preco = parseFloat(document.getElementById('preco-ton').value) || 1;
-    const oportunidadeT = Math.max(0, totalT - vendidoT);
-    const oportunidadeRS = oportunidadeT * preco;
-    const penetracao = totalT > 0 ? (vendidoT / totalT * 100) : 0;
-    document.getElementById(resultId).innerHTML = `
-      <div class="resultado-grid" style="margin-top:8px">
-        <div class="resultado-item"><div class="label">Vendido (ton/mês)</div><div class="valor">${fmtT(vendidoT)}</div></div>
-        <div class="resultado-item destaque"><div class="label">Oportunidade (ton/mês)</div><div class="valor">${fmtT(oportunidadeT)}</div></div>
-        <div class="resultado-item laranja"><div class="label">Oportunidade (R$/mês)</div><div class="valor">${fmtRS(oportunidadeRS)}</div></div>
-        <div class="resultado-item"><div class="label">% Penetração estimada</div><div class="valor">${penetracao.toFixed(1)}%</div></div>
-      </div>`;
-    return;
-  }
-
-  const preco = parseFloat(document.getElementById('man-preco').value) || 1;
-  const oportunidadeT = Math.max(0, totalT - vendidoT);
-  const oportunidadeRS = oportunidadeT * preco;
-  const penetracao = totalT > 0 ? (vendidoT / totalT * 100) : 0;
-  document.getElementById(resultId).innerHTML = `
-    <div class="resultado-grid" style="margin-top:8px">
-      <div class="resultado-item"><div class="label">Vendido (ton/mês)</div><div class="valor">${fmtT(vendidoT)}</div></div>
-      <div class="resultado-item destaque"><div class="label">Oportunidade (ton/mês)</div><div class="valor">${fmtT(oportunidadeT)}</div></div>
-      <div class="resultado-item laranja"><div class="label">Oportunidade (R$/mês)</div><div class="valor">${fmtRS(oportunidadeRS)}</div></div>
-      <div class="resultado-item"><div class="label">% Penetração estimada</div><div class="valor">${penetracao.toFixed(1)}%</div></div>
+// ═══════════════════════════════════════════════════════
+// OPORTUNIDADE
+// ═══════════════════════════════════════════════════════
+function calcOport(ctx) {
+  const suffix = ctx==='man' ? 'man' : 'mun';
+  const vendido = parseFloat(document.getElementById('vend-'+suffix).value)||0;
+  const inp = document.getElementById('vend-'+suffix);
+  const totT  = parseFloat(inp.dataset.tont||0);
+  const preco = parseFloat(document.getElementById(ctx==='man'?'man-preco':'preco-mun').value)||1;
+  const oT  = Math.max(0, totT - vendido);
+  const oRS = oT * preco;
+  const pct = totT>0 ? (vendido/totT*100) : 0;
+  document.getElementById('res-oport-'+suffix).innerHTML = `
+    <div class="res-grid" style="margin-top:8px">
+      <div class="res-item"><div class="rl">Vendido (t/mês)</div><div class="rv">${f1(vendido)} t</div></div>
+      <div class="res-item dest"><div class="rl">Oportunidade (t/mês)</div><div class="rv">${f1(oT)} t</div></div>
+      <div class="res-item lj"><div class="rl">Oportunidade (R$/mês)</div><div class="rv">${fRS(oRS)}</div></div>
+      <div class="res-item"><div class="rl">Penetração estimada</div><div class="rv">${pct.toFixed(1)}%</div></div>
     </div>`;
 }
 
-// ═══════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════
 // CÁLCULO MANUAL
-// ═══════════════════════════════════════════════
-function calcularManual() {
-  const cabecas = parseFloat(document.getElementById('man-cabecas').value) || 0;
-  const consumo = parseFloat(document.getElementById('man-consumo').value) || 3;
-  const dias = parseFloat(document.getElementById('man-dias').value) || 30;
-  const preco = parseFloat(document.getElementById('man-preco').value) || 0;
-  const cidade = document.getElementById('man-cidade').value.trim();
-  const tipo = document.getElementById('man-tipo').value;
-
-  const tMes = (cabecas * consumo * dias) / 1000;
-  const potRS = tMes * preco;
-  const potAnual = potRS * 12;
-  const p = porte(potRS);
-
-  document.getElementById('man-titulo-cidade').textContent = cidade || 'Cálculo manual';
-  document.getElementById('card-manual-resultado').style.display = 'block';
-
-  const tipoLabel = { corte: 'Corte', leite: 'Leite', ambos: 'Corte + Leite' }[tipo];
-
+// ═══════════════════════════════════════════════════════
+function calcManual() {
+  const cab   = parseFloat(document.getElementById('man-cab').value)||0;
+  const cons  = parseFloat(document.getElementById('man-cons').value)||3;
+  const dias  = parseFloat(document.getElementById('man-dias').value)||30;
+  const preco = parseFloat(document.getElementById('man-preco').value)||0;
+  const cidade= document.getElementById('man-cidade').value.trim();
+  const tipo  = document.getElementById('man-tipo').value;
+  const tMes  = (cab*cons*dias)/1000;
+  const potRS = tMes*preco;
+  const [pl,pc] = porte(potRS);
+  const tipos = {corte:'Corte',leite:'Leite',ambos:'Corte + Leite'};
+  document.getElementById('man-titulo').textContent = 'Resultado' + (cidade ? ' — '+cidade : '');
+  document.getElementById('card-manual').style.display = 'block';
   document.getElementById('grid-manual').innerHTML = `
-    <div class="resultado-item"><div class="label">Cabeças</div><div class="valor">${fmt(cabecas)}</div><div class="sub">${tipoLabel}</div></div>
-    <div class="resultado-item"><div class="label">Mercado estimado</div><div class="valor">${fmtT(tMes)}</div><div class="sub">por mês</div></div>
-    <div class="resultado-item destaque"><div class="label">Potencial mensal</div><div class="valor">${fmtRS(potRS)}</div><div class="sub"><span class="badge-porte ${p.cls}">${p.label}</span></div></div>
-    <div class="resultado-item laranja"><div class="label">Potencial anual</div><div class="valor">${fmtRS(potAnual)}</div><div class="sub">projeção 12 meses</div></div>
-  `;
-
-  const inp = document.getElementById('man-vendido');
-  inp.dataset.total = potRS;
-  inp.dataset.tont = tMes;
-  inp.value = '';
-  document.getElementById('resultado-oport-manual').innerHTML = '';
+    <div class="res-item"><div class="rl">Cabeças</div><div class="rv">${f0(cab)}</div><div class="rs">${tipos[tipo]}</div></div>
+    <div class="res-item"><div class="rl">Mercado estimado</div><div class="rv">${f1(tMes)} t/mês</div></div>
+    <div class="res-item dest"><div class="rl">Potencial mensal</div><div class="rv">${fRS(potRS)}</div><div class="rs"><span class="porte ${pc}">${pl}</span></div></div>
+    <div class="res-item lj"><div class="rl">Potencial anual</div><div class="rv">${fRS(potRS*12)}</div></div>`;
+  const inp = document.getElementById('vend-man');
+  inp.dataset.tont = tMes; inp.value='';
+  document.getElementById('res-oport-man').innerHTML='';
 }
 
-// ═══════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════
 // ABAS
-// ═══════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════
 function trocarAba(id, btn) {
-  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('ativa'));
-  document.querySelectorAll('.tabs-nav button').forEach(b => b.classList.remove('ativa'));
-  document.getElementById('tab-' + id).classList.add('ativa');
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('ativa'));
+  document.querySelectorAll('.tabs-nav button').forEach(b=>b.classList.remove('ativa'));
+  document.getElementById('tab-'+id).classList.add('ativa');
   btn.classList.add('ativa');
 }
-
-// Atualizar resultado ao mudar preço
-document.addEventListener('input', e => {
-  if (e.target.id === 'preco-ton') renderizarResultado('mapeados');
-  if (e.target.id === 'preco-ton-cart') renderizarResultado('cart');
-});
 </script>
 </body>
 </html>
