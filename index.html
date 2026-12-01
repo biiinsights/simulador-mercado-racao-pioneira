@@ -234,7 +234,7 @@
       <div class="grupo"><label>Preço (R$/ton)</label>
         <input type="number" id="preco-mun" value="1600" min="0" step="50">
       </div>
-      <button class="btn" onclick="addMun()">Adicionar</button>
+      <button class="btn" onclick="addMun()" style="display:none">Adicionar</button>
     </div>
 
     <div class="tags" id="tags-mun"></div>
@@ -299,7 +299,7 @@
       <div class="grupo"><label>Preço (R$/ton)</label>
         <input type="number" id="preco-cart" value="1600" min="0" step="50">
       </div>
-      <button class="btn" onclick="addCart()">Adicionar</button>
+      <button class="btn" onclick="addCart()" style="display:none">Adicionar</button>
       <button class="btn btn-laranja btn-sm" onclick="addTodosCart()">Adicionar todos filtrados</button>
     </div>
 
@@ -395,6 +395,7 @@ fetch('municipios.json')
 
 function boot() {
   document.getElementById('badge-total').textContent = DB.length;
+  renderizar('mun'); renderizar('cart');
   const vends = [...new Set(DB.filter(m=>m.vendedor).map(m=>m.vendedor))].sort();
   const cont = document.getElementById('chips-vend');
   vends.forEach(v => {
@@ -472,12 +473,17 @@ function abrirLista(ctx) {
   const t = inp.value.toLowerCase().trim();
   const res = filtrar(ctx).filter(m => !t || m.municipio.toLowerCase().includes(t) || m.uf.toLowerCase().includes(t)).slice(0,30);
   if (!res.length) { lista.classList.remove('aberta'); return; }
-  lista.innerHTML = res.map(m =>
-    `<div class="ac-item" onmousedown="escolher(event,'${ctx}',${DB.indexOf(m)})">
+  const sel = ctx==='mun' ? selMun : selCart;
+  lista.innerHTML = res.map(m => {
+    const isSel = sel.find(s=>s.codigo_ibge===m.codigo_ibge);
+    return `<div class="ac-item${isSel?' ac-selecionado':''}" onmousedown="escolher(event,'${ctx}',${DB.indexOf(m)})">
       <span>${label(m)}</span>
-      ${m.vendedor ? `<span class="vend-tag">${m.vendedor}</span>` : ''}
-    </div>`
-  ).join('');
+      <span style="display:flex;align-items:center;gap:6px">
+        ${m.vendedor ? `<span class="vend-tag">${m.vendedor}</span>` : ''}
+        ${isSel ? `<span style="color:var(--verde);font-weight:900;font-size:15px">✓</span>` : ''}
+      </span>
+    </div>`;
+  }).join('');
   lista.classList.add('aberta');
 }
 
@@ -499,9 +505,18 @@ function bind(inpId, listaId, ctx) {
 function escolher(e, ctx, idx) {
   e.preventDefault();
   const m = DB[idx];
-  if (ctx==='mun') { ativMun = m; document.getElementById('busca-mun').value = label(m); }
-  else             { ativCart = m; document.getElementById('busca-cart').value = label(m); }
-  document.querySelectorAll('.ac-lista').forEach(l=>l.classList.remove('aberta'));
+  if (ctx==='mun') {
+    if (!selMun.find(s=>s.codigo_ibge===m.codigo_ibge)) selMun.push(m);
+    renderizarTags('mun'); renderizar('mun');
+    document.getElementById('busca-mun').value = '';
+    // mantém lista aberta para selecionar mais
+    setTimeout(() => abrirLista('mun'), 50);
+  } else {
+    if (!selCart.find(s=>s.codigo_ibge===m.codigo_ibge)) selCart.push(m);
+    renderizarTags('cart'); renderizar('cart');
+    document.getElementById('busca-cart').value = '';
+    setTimeout(() => abrirLista('cart'), 50);
+  }
 }
 
 // ═══════════════════════════════════════════════════════
